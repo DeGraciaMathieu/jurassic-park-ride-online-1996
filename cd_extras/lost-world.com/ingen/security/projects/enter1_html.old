@@ -1,0 +1,62 @@
+<!--This file created 3/3/97 1:57 PM by Claris Home Page version 2.0-->
+<HTML>
+<HEAD>
+   <TITLE>International Genetics Technologies</TITLE>
+   <META NAME=GENERATOR CONTENT="Claris Home Page 2.0">
+   <X-SAS-WINDOW TOP=114 BOTTOM=870 LEFT=16 RIGHT=546>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF" background="../../graphics/secur.jpg">
+<FORM action="http:/universal_pictures/cgi-bin/lostworld.pl" method="POST">
+
+<PRE><B><FONT
+SIZE="+4">Please enter your ID and Password now</FONT></B></PRE>
+
+<P>
+<HR>
+<BR>
+
+<BR>
+
+</P>
+
+<P ALIGN=CENTER><IMG SRC="../../graphics/access_ani.gif" WIDTH=225
+HEIGHT=100 BORDER=0 ALIGN=bottom><INPUT TYPE="hidden" NAME="page"
+VALUE="endrun"><CENTER><TABLE >
+   <TR>
+      <TD>
+         <P ALIGN=RIGHT>ID:
+      </TD><TD>
+         <P><INPUT TYPE="text" NAME="id" VALUE="" SIZE=15>
+      </TD></TR>
+   <TR>
+      <TD>
+         <P ALIGN=RIGHT>Password:
+      </TD><TD>
+         <P><INPUT TYPE="password" NAME="pass" VALUE="" SIZE=15>
+      </TD></TR>
+   <TR>
+      <TD COLSPAN=2>
+         <P ALIGN=CENTER><INPUT TYPE="submit" NAME="Submit"
+         VALUE="Submit"><INPUT TYPE="reset" VALUE="Clear">
+      </TD></TR>
+</TABLE></CENTER></P>
+
+<P ALIGN=CENTER><BR>
+
+<BR>
+
+<BR>
+
+<FONT SIZE="-1"><A HREF="../projects.htm">back</A></FONT><BR>
+
+<BR>
+
+<BR>
+
+<FONT SIZE="-2">Copyright &copy; 1997, Universal City Studios,
+Inc.<BR>
+
+IntraNet designed by Spin Cycle Entertainment. </FONT></P>
+</FORM>
+</BODY>
+</HTML>
