@@ -63,7 +63,7 @@ Built with CheerpJ, under its free Community licence for personal and non-commer
 
 ## Known issues
 
-- `jpmaze/blank.html` sets `CODEBASE="C:\jurassic.unicity.com\jpmaze\"`, which only works on Windows at that exact location. Use `jpmaze/jp.html` instead.
+- `jpmaze/blank.html` sets `CODEBASE="C:\jurassic.unicity.com\jpmaze\"`, which only works on Windows at that exact location. Use `jpmaze/play.html` instead.
 - The game requests two images that are missing from the archive: `graphics/elev_nums.jpg` and `graphics/elev_nums_gen.jpg`.
 - `JPmaze.class` contains a hard-coded link to `http://jurassic.unicity.com/blank2.html`, which no longer exists.
 - About 90 local links are broken. Most of them are in the partial `cd_extras/lost-world.com` copy.
