@@ -4,7 +4,7 @@ An archive of **Jurassic Park: The Ride – The Online Adventure**, a promotiona
 
 The site was one of the early Java-powered web games. This copy comes from a fan-made offline "CD" edition (circa 1999) that bundled the original site with a few extras.
 
-**▶ [Play the game in your browser](https://degraciamathieu.github.io/jurassic-park-ride-online-1996/jpmaze/play.html)**
+**▶ [Visit the site in your browser](https://degraciamathieu.github.io/jurassic-park-ride-online-1996/)** · [jump straight to the game](https://degraciamathieu.github.io/jurassic-park-ride-online-1996/jpmaze/play.html)
 
 > This repository is an unofficial preservation archive. It is not affiliated with or endorsed by Universal Studios, Amblin Entertainment or ZMI. All trademarks, images and sounds belong to their respective owners.
 
@@ -39,23 +39,28 @@ The `jpmaze/*.txt` files are copies of the `.class` files, not source code. The 
 
 ## Running it today
 
-Browsers dropped Java applet support years ago. The game now runs in the browser again with [CheerpJ](https://cheerpj.com), a Java 8 runtime that executes the original 1996 bytecode, without rewriting it.
+Browsers dropped Java applet support years ago. The whole site runs in the browser again with [CheerpJ](https://cheerpj.com), a Java 8 runtime that executes the original 1996 bytecode, without rewriting it: the animated logo on the home page, the pre-show video message and the game.
 
-- **Online**: open the [play page](https://degraciamathieu.github.io/jurassic-park-ride-online-1996/jpmaze/play.html). Loading takes about thirty seconds.
-- **Locally**: serve the repository with a server that supports HTTP Range requests, for example `npx http-server`, then open `jpmaze/play.html`. CheerpJ does not work from `file://`.
+- **Online**: open the [home page](https://degraciamathieu.github.io/jurassic-park-ride-online-1996/) and follow *Start the game*, or go straight to the [game](https://degraciamathieu.github.io/jurassic-park-ride-online-1996/jpmaze/play.html). Each applet takes a few seconds to load, the game about thirty.
+- **Locally**: serve the repository with a server that supports HTTP Range requests, for example `npx http-server`, then open `index.html`. CheerpJ does not work from `file://`.
 
-No original file is modified. The restoration adds a few files:
+Every page with an applet loads CheerpJ and points its applet to a JAR. The first commit of this repository keeps the archive exactly as it was found. The restoration adds these files:
 
 | Path | Description |
 |---|---|
-| `jpmaze/play.html` | Loads CheerpJ and starts the game |
-| `jpmaze/JPmaze.jar` | The six original classes plus `JPmazeFix`. CheerpJ only runs applets packaged as a JAR |
-| `restore/JPmazeFix.java` | The fix described below |
-| `restore/build.sh` | Rebuilds `jpmaze/JPmaze.jar` (needs a JDK, any version from 9 on) |
+| `JPlogo.jar` | The animated logo of the home page |
+| `jpopen.jar` | The pre-show video message, plus `jpopenFix` |
+| `jpmaze/JPmaze.jar` | The six game classes, plus `JPmazeFix` |
+| `jpmaze/play.html` | A page that only shows the game |
+| `restore/JPmazeFix.java`, `restore/jpopenFix.java` | The fixes described below |
+| `restore/build.sh` | Rebuilds the JARs (needs a JDK, any version from 9 on) |
+| `restore/test.sh` | Runs the tests of the fixes |
 
 ### The fix
 
-At the end of loading, the game waits with a busy loop, `while (cycles > 0) repaint();`, while the drawing code counts `cycles` down. A 1996 JVM ran both threads in parallel. CheerpJ runs every Java thread on the single browser thread and only switches between them when the code pauses, so the loop never let the drawing run and the game froze at "CYCLES REMAINING 47". `JPmazeFix` subclasses `JPmaze` and sleeps 10 ms in `repaint()` on the game thread during that countdown.
+At the end of loading, the game waits with a busy loop, `while (cycles > 0) repaint();`, while the drawing code counts `cycles` down. A 1996 JVM ran both threads in parallel. CheerpJ runs every Java thread on the single browser thread and only switches between them when the code pauses, so the loop never let the drawing run and the game froze at "CYCLES REMAINING 47". `JPmazeFix` subclasses `JPmaze` and sleeps 10 ms in `repaint()` on the game thread during that countdown. The pre-show has the same loop, and `jpopenFix` fixes it the same way.
+
+One entry of the game menu opened `http://jurassic.unicity.com/blank2.html`, on a server that is long gone. `JPmazeFix` sends that link to the `blank2.html` kept in this archive.
 
 The HTML pages (intranet, facts, credits) still open in any browser, but some pages link to sites that no longer exist.
 
@@ -63,9 +68,7 @@ Built with CheerpJ, under its free Community licence for personal and non-commer
 
 ## Known issues
 
-- `jpmaze/blank.html` sets `CODEBASE="C:\jurassic.unicity.com\jpmaze\"`, which only works on Windows at that exact location. Use `jpmaze/play.html` instead.
 - The game requests two images that are missing from the archive: `graphics/elev_nums.jpg` and `graphics/elev_nums_gen.jpg`.
-- `JPmaze.class` contains a hard-coded link to `http://jurassic.unicity.com/blank2.html`, which no longer exists.
 - About 90 local links are broken. Most of them are in the partial `cd_extras/lost-world.com` copy.
 - Tracking pixels (stattrax.com), server-side includes and links to the original sponsors no longer work.
 - `icons.exe` and `cd_extras/Jurassic Park The Ride.exe` are ZIP archives holding icons and Windows shortcuts, not programs.
