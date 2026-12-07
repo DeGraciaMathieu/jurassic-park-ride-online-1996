@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds jpmaze/JPmaze.jar: the original classes, untouched, plus JPmazeFix.
+# Builds the applet JARs: the original classes plus the fixes from restore/.
 # CheerpJ only runs applets packaged as a JAR, and the Applet API targets Java 8.
 set -euo pipefail
 
@@ -8,7 +8,12 @@ BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
 
 javac --release 8 -nowarn -cp "$ROOT/jpmaze" -d "$BUILD" "$ROOT/restore/JPmazeFix.java"
+javac --release 8 -nowarn -cp "$ROOT" -d "$BUILD" "$ROOT/restore/jpopenFix.java"
 
 cd "$ROOT/jpmaze"
 jar cf JPmaze.jar JPmaze.class Objrooms.class posdect.class raptor.class audio.class AudioLoop.class \
     -C "$BUILD" JPmazeFix.class
+
+cd "$ROOT"
+jar cf jpopen.jar jpopen.class -C "$BUILD" jpopenFix.class
+jar cf JPlogo.jar JPlogo.class
